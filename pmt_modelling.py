@@ -1,6 +1,9 @@
 import os
 os.environ["TABPFN_TOKEN"] = ""
 
+import torch
+print(torch.cuda.is_available())
+
 import pandas as pd 
 import dbfread
 import numpy as np
@@ -180,7 +183,7 @@ def baselineModels(train_df, test_df, train_description, test_description, distr
     metrics_eval = []
     print('District: ', district)
     
-    modelTabPFN = TabPFNRegressor(random_state=RANDOM_STATE)
+    modelTabPFN = TabPFNRegressor(random_state=RANDOM_STATE, device="cuda")
     estimatorTabPFN = modelTabPFN.fit(train_df[predictor], train_df['lpcexp'])
     test_df['pred'] = np.exp(estimatorTabPFN.predict(test_df[predictor]))
     
